@@ -1,0 +1,16 @@
+queue,dow,interval,weeks_observed,pct_weeks_missed,avg_sl_pct
+Billing,Wed,17:00,15,67.0,72.5
+Billing,Mon,17:00,16,63.0,75.3
+Billing,Fri,17:00,16,56.0,74.6
+Billing,Mon,17:30,16,56.0,80.5
+Billing,Thu,17:00,16,50.0,75.7
+Sales,Sat,12:30,14,50.0,81.6
+Sales,Tue,12:30,14,36.0,83.1
+Sales,Mon,12:30,14,36.0,84.6
+Sales,Wed,18:00,13,31.0,87.5
+Sales,Tue,12:00,14,29.0,84.3
+Tech Support,Wed,19:30,15,53.0,76.3
+Tech Support,Wed,12:30,15,40.0,79.2
+Tech Support,Wed,11:30,15,40.0,82.9
+Tech Support,Thu,19:30,16,38.0,83.3
+Tech Support,Sun,19:30,16,38.0,84.5

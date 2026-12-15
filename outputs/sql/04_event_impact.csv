@@ -1,0 +1,18 @@
+queue,week,dow,event,calls,normal_calls,volume_change_pct,sl_pct,normal_sl_pct
+Billing,12,Wed,Public holiday,635.0,1341.0,-53.0,100.0,92.5
+Sales,12,Wed,Public holiday,207.0,430.0,-52.0,100.0,92.8
+Tech Support,12,Wed,Public holiday,427.0,899.0,-53.0,99.5,91.5
+Sales,9,Fri,Sales campaign,653.0,495.0,32.0,92.0,94.7
+Sales,9,Mon,Sales campaign,561.0,407.0,38.0,86.3,93.9
+Sales,9,Sat,Sales campaign,796.0,572.0,39.0,89.1,95.5
+Sales,9,Sun,Sales campaign,861.0,565.0,52.0,73.5,95.6
+Sales,9,Thu,Sales campaign,611.0,459.0,33.0,83.3,94.2
+Sales,9,Tue,Sales campaign,569.0,413.0,38.0,90.0,94.0
+Sales,9,Wed,Sales campaign,631.0,430.0,47.0,81.9,92.8
+Sales,10,Fri,Sales campaign,633.0,495.0,28.0,91.6,94.7
+Sales,10,Mon,Sales campaign,556.0,407.0,36.0,91.5,93.9
+Sales,10,Sat,Sales campaign,806.0,572.0,41.0,95.8,95.5
+Sales,10,Sun,Sales campaign,848.0,565.0,50.0,86.8,95.6
+Sales,10,Thu,Sales campaign,611.0,459.0,33.0,89.5,94.2
+Sales,10,Tue,Sales campaign,594.0,413.0,44.0,85.7,94.0
+Sales,10,Wed,Sales campaign,628.0,430.0,46.0,89.8,92.8

@@ -1,0 +1,7 @@
+queue,contract,agents,paid_hours_week,distinct_start_times
+Billing,Full-time 9h,30.0,1350.0,7
+Billing,Part-time 4.5h,32.0,720.0,5
+Sales,Full-time 9h,13.0,585.0,8
+Sales,Part-time 4.5h,14.0,315.0,5
+Tech Support,Full-time 9h,38.0,1710.0,7
+Tech Support,Part-time 4.5h,39.0,877.5,8

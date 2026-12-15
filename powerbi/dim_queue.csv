@@ -1,0 +1,4 @@
+queue_key,queue,target_aht_s,avg_patience_s
+1,Billing,300,150
+2,Tech Support,540,240
+3,Sales,270,90

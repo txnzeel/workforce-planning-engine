@@ -1,0 +1,37 @@
+{
+  "chosen_models": {
+    "Billing": "4-week median profile",
+    "Sales": "Gradient boosting",
+    "Tech Support": "Gradient boosting"
+  },
+  "erlang_c_extra": 0.0949591764288249,
+  "recommended_quantile": 90,
+  "recommended_interval_target": 0.8,
+  "validation_mean_gap_pp": 0.08215833663680122,
+  "recommended": {
+    "paid_hours_week": 5557.5,
+    "monthly_cost_lakh": 38.532,
+    "expected_weekly_sl": 0.9461119611349805,
+    "queue_days_meeting_80": 0.9977619047619047,
+    "p_clean_week": 0.955,
+    "abandon_rate": 0.020737556370143084,
+    "intervals_below_80": 0.03317006802721089,
+    "week17_actual_sl": 0.9579397314426108,
+    "week17_queue_days_missed": 0.0,
+    "hours_vs_current": -0.20425257731958768
+  },
+  "current": {
+    "plan": "Current method",
+    "paid_hours_week": 6984.0,
+    "monthly_cost_lakh": 48.4224,
+    "expected_weekly_sl": 0.9241359769242556,
+    "queue_days_meeting_80": 0.9929523809523809,
+    "p_clean_week": 0.858,
+    "abandon_rate": 0.02712009724470686,
+    "intervals_below_80": 0.07350680272108844,
+    "week17_actual_sl": 0.933030171480611,
+    "week17_queue_days_missed": 0,
+    "hours_vs_current": 0.0
+  },
+  "monthly_saving_lakh": 9.890400000000007
+}
