@@ -37,7 +37,7 @@ header p{color:var(--mute);max-width:70ch;margin:12px 0 0}
 </header>
 
 <style>
-.frontier{padding:26px 0 30px}
+.frontier{padding-block:26px 30px}
 .frontier h2,.calc h2,.why h2{font-size:clamp(24px,3.2vw,34px);max-width:30ch;margin-bottom:8px}
 .frontier p,.calc>.wrap>p{color:var(--mute);max-width:70ch;margin:0 0 14px}
 .fr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
@@ -72,7 +72,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
 @media(max-width:520px){.strips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .strip{border-top:3px solid var(--ink);padding-top:8px}.strip b{display:block;font:700 24px "Inter Tight",sans-serif}.strip span{font-size:13px;color:var(--mute)}
 .curve{margin-top:18px}.curve h3{font-size:15px;margin:0 0 6px}
-.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 104px;gap:8px;align-items:center;font-size:13px;padding:2px 0}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:8px;align-items:center;font-size:13px;padding:2px 0}
 .bar i{display:block;height:14px;background:var(--line);border-radius:2px}.bar.hit i{background:var(--ink)}.bar.pick i{background:var(--red)}
 </style>
 <section class="calc"><div class="wrap">
@@ -106,7 +106,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-of
 </div></section>
 
 <style>
-.why{padding:32px 0 40px}
+.why{padding-block:32px 40px}
 .why ol{max-width:76ch;padding-left:1.2em;margin:10px 0 0}.why li{margin-bottom:10px}.why b{font-weight:600}
 table{border-collapse:collapse;width:100%;margin-top:18px;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
