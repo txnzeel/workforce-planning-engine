@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor Planner
+  participant Engine
+  participant Data as Call history
+  actor Manager
+  Planner->>Engine: Run weekly plan
+  Engine->>Data: Read history
+  Data-->>Engine: Half-hour records
+  Engine->>Engine: Forecast, staff, roster, simulate
+  Engine-->>Planner: Roster and risk view
+  Planner->>Manager: Recommend plan
+  alt approved
+    Manager-->>Planner: Publish
+  else changes needed
+    Manager-->>Planner: Adjust target or rules
+    Planner->>Engine: Rerun
+  end

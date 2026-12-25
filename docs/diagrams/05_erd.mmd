@@ -1,0 +1,35 @@
+erDiagram
+  DIM_DATE ||--o{ FACT_INTERVAL : date_key
+  DIM_QUEUE ||--o{ FACT_INTERVAL : queue_key
+  DIM_TIME ||--o{ FACT_INTERVAL : time_key
+  DIM_DATE {
+    int date_key PK
+    date date
+    int week
+    string weekday
+    bool is_weekend
+  }
+  DIM_QUEUE {
+    int queue_key PK
+    string queue
+    int target_aht_s
+    int avg_patience_s
+  }
+  DIM_TIME {
+    int time_key PK
+    string interval
+    int hour
+    string daypart
+  }
+  FACT_INTERVAL {
+    int date_key FK
+    int queue_key FK
+    int time_key FK
+    float offered
+    float answered
+    float abandoned
+    float agents_scheduled
+    float required_on_phone
+    float forecast_calls
+    string source
+  }

@@ -12,6 +12,23 @@
 
 \*₹160 per paid agent-hour, an assumption. The percentages don't depend on it.
 
+## Explore it
+
+| Page | What is in it |
+| --- | --- |
+| [Overview](dashboard/index.html) | The decision, KPIs, options compared, weekly trend |
+| [Operations](dashboard/operations.html) | Demand curves, staffing heatmaps, shift timelines, forecast error |
+| [Process](dashboard/process.html) | As-is and to-be, sequence, roster lifecycle, RACI |
+| [Data and system](dashboard/system.html) | Context, data flow and data model |
+| [Delivery](dashboard/delivery.html) | Traceability, acceptance checks, fit-gap, risks, roadmap |
+
+Download the repository and open `dashboard/index.html`, or rebuild with `python dashboard/build.py`.
+Also: [business case](docs/business_case.md) and [all diagrams](docs/diagrams.md).
+
+![Overview](docs/img/index.png)
+
+![Operations](docs/img/operations.png)
+
 **Live demo:** [txnzeel.github.io/demos/workforce-planner](https://txnzeel.github.io/demos/workforce-planner/) (source in `planner/index.html`).
 
 The plan week (week 17) was held out. Every number above comes from 1,000 simulated weeks of demand and absence, plus the week that actually happened.
@@ -62,6 +79,10 @@ ACD history ─► SQL diagnosis ─► forecast (3 models, backtested) ─► E
 2. Plan to the P90 forecast with Erlang A, and drop the flat buffers and Erlang C.
 3. Pre-load campaign uplift into the forecast instead of waiting for trailing averages to catch up.
 4. Report service level by queue and day, not as a weekly blend that hides 17:00 failures.
+
+## How this was built
+
+Built with AI coding assistance (Claude).
 
 ## Limitations
 

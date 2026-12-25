@@ -1,0 +1,10 @@
+flowchart LR
+  H[(Call history)] --> P1[1 Validate] --> P2[2 Forecast] --> P3[3 Staff requirement] --> P4[4 Roster] --> P5[5 Risk test] --> P6[6 Report]
+  C[(Calendar)] --> P2
+  R[(Shift rules)] --> P4
+  P2 --> D1[(Forecast)]
+  P4 --> D2[(Roster)]
+  P5 --> D3[(Risk grid)]
+  D1 --> P6
+  D2 --> P6
+  D3 --> P6

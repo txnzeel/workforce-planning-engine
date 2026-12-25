@@ -1,0 +1,8 @@
+flowchart LR
+  ACD[(Call system / ACD)] -->|half-hour call history| E((Workforce Planning Engine))
+  CAL[Holiday and campaign calendar] -->|events| E
+  HR[HR and contracts] -->|shift rules, cost per hour| E
+  E -->|roster| WP[Workforce planner]
+  E -->|dashboards| OM[Operations manager]
+  E -->|cost view| FIN[Finance]
+  E -->|star schema| PBI[Power BI]

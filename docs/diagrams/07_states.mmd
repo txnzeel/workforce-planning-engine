@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> Draft
+  Draft --> RiskTested : simulate
+  RiskTested --> Draft : risk too high
+  RiskTested --> Approved : manager sign-off
+  Approved --> Published
+  Published --> Reviewed : week ends
+  Reviewed --> [*]

@@ -1,0 +1,8 @@
+id,priority,requirement,accepted_when,built_in,result,evidence
+R1,Must,Forecast each queue with a tested model,A backtest result exists for every queue,Forecasting,Pass,forecast_backtest.csv
+R2,Must,Show where service breaks,"Misses listed by queue, day and half-hour",SQL layer,Pass,sql/02_where_service_breaks.csv
+R3,Must,Give two consecutive days off,Every roster line passes,Roster optimiser,Pass,recommended_roster.csv
+R4,Must,Cap part-time hours at 35%,Actual share 34.4%,Roster optimiser,Pass,recommended_roster.csv
+R5,Must,Staffing maths agrees with simulation,Largest gap 0.45 points (limit 1),Erlang A,Pass,erlang_a_vs_simulation.csv
+R6,Should,Cost less than today without more risk,Lower cost and clean-week chance not lower,Risk test,Pass,headline.json
+R7,Should,Hold up on the unseen week,No queue-day below 80/20 in week 17,Risk test,Pass,headline.json

@@ -1,0 +1,13 @@
+gantt
+  title Proposed pilot roadmap (not run)
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
+  section Prepare
+  Sign off requirements     :a1, 2027-01-04, 1w
+  Load a real data export   :a2, after a1, 2w
+  section Test
+  Parallel run, one queue   :b1, after a2, 3w
+  User acceptance test      :b2, after b1, 1w
+  section Roll out
+  Pilot the roster          :c1, after b2, 4w
+  Decide on other queues    :milestone, after c1, 0d
