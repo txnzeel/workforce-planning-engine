@@ -107,14 +107,15 @@ def card(label, value, note):
     return f'<div class="card"><span>{label}</span><b>{value}</b><small>{note}</small></div>'
 
 
-def sec(title, body, note=""):
-    return f'<section><h2>{title}</h2>{f"<p>{note}</p>" if note else ""}{body}</section>'
+def sec(title, body, note="", half=False):
+    cls = ' class="half"' if half else ""
+    return f'<section{cls}><h2>{title}</h2>{f"<p>{note}</p>" if note else ""}{body}</section>'
 
 
-def diagram(name, title, note=""):
+def diagram(name, title, note="", half=False):
     s = (DIA / f"{name}.svg").read_text()
     wide = float(re.search(r'viewBox="([^"]+)"', s).group(1).split()[2])
-    return sec(title, f'<div class="scroll diagram"><div style="min-width:{min(wide, 640):.0f}px;max-width:{wide:.0f}px;margin:auto">{s}</div></div>', note)
+    return sec(title, half=half, note=note, body=f'<div class="scroll diagram"><div style="min-width:{min(wide, 460 if half else 640):.0f}px;max-width:{wide:.0f}px;margin:auto">{s}</div></div>')
 
 
 def tabs(items):
@@ -142,32 +143,16 @@ passed = sum(r[5] for r in reqs)
 
 # ---------- pages ----------
 PAGES = [("index", "Overview"), ("operations", "Operations"), ("process", "Process"), ("system", "Data and system"), ("delivery", "Delivery")]
-CSS = """
-:root{--bg:#f9f9f9;--card:#fff;--ink:#191919;--muted:#666;--line:#e6e6e6;--s1:#257de0;--s2:#f47230;--s3:#00b894;--bad:#ec4647;--bar:#bbb}
-@media(prefers-color-scheme:dark){:root{--bg:#0b0b0b;--card:#191919;--ink:#efefef;--muted:#9c9c9c;--line:#333;--s1:#338ced;--s2:#e76624;--s3:#00a888;--bad:#eb6263;--bar:#555}}
-*{box-sizing:border-box;margin:0}body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:16px}
-main{max-width:1000px;margin:auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}h1{font-size:24px;line-height:1.25}h2{font-size:16px;margin-bottom:8px}
-nav{display:flex;flex-wrap:wrap;gap:6px}nav a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;background:var(--card)}
-nav a.on{background:var(--s1);border-color:var(--s1);color:#fff}p,small,footer{color:var(--muted)}p{margin-bottom:8px}
-section,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.card span{display:block;color:var(--muted);font-size:13px}.card b{display:block;font-size:26px}
-.scroll{overflow-x:auto}svg{width:100%;height:auto;display:block}svg text{font-size:11px;fill:var(--muted)}.grid{stroke:var(--line)}.cell{fill:var(--line)}
-.diagram{background:#fff;border-radius:8px;padding:8px}.diagram svg{margin:auto}.diagram svg text{fill:#191919;font-size:revert-layer}
-.row{display:grid;grid-template-columns:minmax(100px,220px) 1fr 62px;gap:8px;align-items:center;margin:7px 0;font-size:13px}.track{height:14px}
-.track i{display:block;height:100%;background:var(--bar);border-radius:4px}.hi i{background:var(--s1)}.hi{font-weight:600}em{font-style:normal;text-align:right}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.legend{display:flex;gap:16px;font-size:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600;margin-bottom:6px}
-.grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grid2 div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
-.r3{background:color-mix(in srgb,var(--bad) 35%,transparent)}.r2{background:color-mix(in srgb,var(--s2) 30%,transparent)}.r1{background:color-mix(in srgb,var(--s3) 25%,transparent)}
-"""
+CSS = (DASH / "style.css").read_text(encoding="utf-8")
+FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..700&display=swap">'
 
 
 def page(key, title, sub, body):
     nav = "".join(f'<a class="{"on" if k == key else ""}" href="{k}.html">{n}</a>' for k, n in PAGES)
+    nav += '<a href="../planner/index.html">Calculator</a>'
     (DASH / f"{key}.html").write_text(
-        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>'
-        f'<style>{CSS}</style></head><body><main><nav>{nav}</nav><header><h1>{title}</h1><p>{sub}</p></header>{body}'
+        f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>{FONT}'
+        f'<style>{CSS}</style></head><body><div class="top"><div><b>Workforce Planning Engine</b><nav>{nav}</nav></div></div><main><header><h1>{title}</h1><p>{sub}</p></header>{body}'
         f'<footer>All data is synthetic. Costs assume ₹160 per paid agent-hour.</footer></main></body></html>', encoding="utf-8")
 
 
@@ -181,11 +166,17 @@ page("index", f"Staggered roster: save ₹{h['monthly_saving_lakh']:.1f}L a mont
      + card("Half-hours below 80/20", f"{rec['intervals_below_80']:.1%}", f"Today {cur['intervals_below_80']:.1%}")
      + card("Abandoned calls", f"{rec['abandon_rate']:.1%}", f"Today {cur['abandon_rate']:.1%}")
      + card("Acceptance checks", f"{passed} of {len(reqs)}", "Run against the outputs") + "</div>"
-     + sec("Monthly agent cost by option", bars([(r.plan, r.monthly_cost_lakh, is_rec(r.plan)) for r in plans.itertuples()], plans.monthly_cost_lakh.max(), lambda v: f"₹{v:.1f}L"))
+     + sec("Monthly agent cost by option", bars([(r.plan, r.monthly_cost_lakh, is_rec(r.plan)) for r in plans.itertuples()], plans.monthly_cost_lakh.max(), lambda v: f"₹{v:.1f}L"), half=True)
      + sec("Chance of a clean week by option", bars([(r.plan, r.p_clean_week, is_rec(r.plan)) for r in plans.itertuples()], 1, lambda v: f"{v:.0%}"),
-           "A clean week means every queue meets 80% answered in 20 seconds on every day.")
+           "Every queue answers 80% of calls in 20 seconds, every day.", half=True)
      + sec("Weekly service level so far (%)", line_chart([(q, c, wk[q].tolist()) for q, c in zip(QUEUES, [BLUE, ORANGE, AQUA])],
            [f"W{w}" for w in wk.index], "Weekly service level by queue", every=1, zero=False), "Weekly averages look healthy and hide the peaks.")
+     + sec("What the analysis found", '<ul class="find">' + "".join(f"<li>{x}</li>" for x in [
+         "Today's roster is mostly overstaffed and still breaks at the shift handover: Billing misses 80/20 at 17:00 in up to two-thirds of weeks.",
+         f"Erlang C asks for {h['erlang_c_extra']:.1%} more agent-intervals than Erlang A, because it ignores callers who hang up.",
+         "The best forecasting model differs by queue, chosen on four held-out weeks.",
+         "Staggered starts and 4.5-hour part-time shifts follow demand through the day.",
+         "The safety margin is a management decision: the plan uses the P90 forecast with an 80% interval target."]) + "</ul>")
      + sec("Decision needed", "<p>Approve a pilot on one queue. Judge it on service level by queue and day, abandonment and paid hours.</p>"))
 
 # operations
@@ -199,21 +190,21 @@ page("operations", "Operations: demand, staffing and roster", "Where the current
            '<p class="legend"><span><i style="background:var(--s1)"></i>More than needed</span><span><i style="background:var(--bad)"></i>Fewer than needed</span></p>',
            "Average over past weeks. Stronger colour means a bigger gap. Grey is close to need.")
      + sec("Share of half-hours by staffing level", table(["Queue", "Staffing", "Share", "Service level", "Idle agent-hours"],
-           [(r.queue, r.staffing, f"{r.pct_of_intervals}%", f"{r.service_level_pct}%", f"{r.idle_agent_hours:,.0f}") for r in gap.itertuples()]))
+           [(r.queue, r.staffing, f"{r.pct_of_intervals}%", f"{r.service_level_pct}%", f"{r.idle_agent_hours:,.0f}") for r in gap.itertuples()]), half=True)
      + sec("Worst half-hours today", table(["Queue", "When", "Weeks missed", "Service level"],
-           [(r.queue, f"{r.dow} {r.interval}", f"{r.pct_weeks_missed:.0f}%", f"{r.avg_sl_pct}%") for r in breaks.head(10).itertuples()]))
+           [(r.queue, f"{r.dow} {r.interval}", f"{r.pct_weeks_missed:.0f}%", f"{r.avg_sl_pct}%") for r in breaks.head(10).itertuples()]), half=True)
      + sec("Week 17 Monday: forecast and new roster", week17, "Both lines are counts: calls expected and agents rostered in each half-hour.")
      + sec("Recommended shifts", tabs([(q, shifts(q)) for q in QUEUES]), "Agents on each start and end time across the week.")
      + sec("Forecast error by model (lower is better)", tabs([(q, bars([(r.model, r.interval_wape, r.model == h["chosen_models"][q]) for r in back[back.queue == q].itertuples()],
            back.interval_wape.max(), lambda v: f"{v:.1%}")) for q in QUEUES]), "Half-hour error on four held-out weeks. The blue bar is the chosen model.")
-     + sec("Holidays and campaigns", table(["Queue", "Week, day", "Event", "Volume change", "Service level", "Normal"],
-           [(r.queue, f"{r.week}, {r.dow}", r.event, f"{r.volume_change_pct:+.0f}%", f"{r.sl_pct}%", f"{r.normal_sl_pct}%") for r in events.itertuples()])))
+     + sec("Holidays and campaigns", "<details><summary>Show every event day</summary>" + table(["Queue", "Week, day", "Event", "Volume change", "Service level", "Normal"],
+           [(r.queue, f"{r.week}, {r.dow}", r.event, f"{r.volume_change_pct:+.0f}%", f"{r.sl_pct}%", f"{r.normal_sl_pct}%") for r in events.itertuples()]) + "</details>"))
 
 # process
 raci = [("Load and check data", "R", "A", "", ""), ("Forecast and staff", "R", "A", "I", ""), ("Approve roster", "C", "A, R", "C", "I"),
         ("Change shift times", "C", "A", "I", "C"), ("Review results", "R", "A", "I", "I")]
 page("process", "Process: how planning works today and how it should", "Before and after, who does what, and the roster lifecycle",
-     diagram("02_as_is", "As-is", "Blue is the planner, orange the manager.") + diagram("03_to_be", "To-be", "Blue is the planner, green the engine, orange the manager.") + diagram("06_sequence", "Weekly planning, step by step") + diagram("07_states", "Roster lifecycle")
+     diagram("02_as_is", "As-is", "Blue is the planner, coral the manager.", half=True) + diagram("03_to_be", "To-be", "Blue is the planner, teal the engine, coral the manager.", half=True) + diagram("06_sequence", "Weekly planning, step by step", half=True) + diagram("07_states", "Roster lifecycle", half=True)
      + sec("Who does what (RACI, proposed)", table(["Activity", "Planner", "Ops manager", "Finance", "Team leads"], raci), "R does it, A answers for it, C is consulted, I is informed."))
 
 # system

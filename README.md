@@ -29,7 +29,7 @@ Also: [business case](docs/business_case.md) and [all diagrams](docs/diagrams.md
 
 ![Operations](docs/img/operations.png)
 
-**Live demo:** [txnzeel.github.io/demos/workforce-planner](https://txnzeel.github.io/demos/workforce-planner/) (source in `planner/index.html`).
+**Staffing calculator:** [txnzeel.github.io/demos/workforce-planner](https://txnzeel.github.io/demos/workforce-planner/) (source in `planner/index.html`).
 
 The plan week (week 17) was held out. Every number above comes from 1,000 simulated weeks of demand and absence, plus the week that actually happened.
 
